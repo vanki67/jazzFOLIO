@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currículum · jazzFOLIO</title>
+  <link rel="icon" href="/img/terminal.svg">
+  <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script defer src="/js/presentacion.js"></script>
+  <script defer src="/js/buscar.js"></script>
+  <script defer src="/js/perfil.js"></script>
+</head>
+<body class="perfil">
+  <header class="site-header">
+    <div class="contenedor barra">
+      <a class="marca" href="/"><img src="/img/terminal.svg" width="36" height="32" alt=""><span><b>jazz</b>FOLIO</span></a>
+      <nav aria-label="Principal">
+        <a class="volver" href="/#equipo"><svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#volver"></use></svg>Volver al equipo</a>
+        <a class="boton" href="/panel.html"><span>Ingresar<span class="extra"> al panel</span></span><svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#flecha"></use></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p id="estado" class="contenedor" role="status">Cargando currículum…</p>
+    <article id="perfil" hidden>
+      <div class="franja">
+        <div class="perfil-cabecera contenedor">
+          <div class="avatar" id="avatar"></div>
+          <div>
+            <h1 id="nombre"></h1>
+            <p id="descripcion"></p>
+          </div>
+          <button id="imprimir" type="button"><svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#impresora"></use></svg>Imprimir CV</button>
+        </div>
+      </div>
+      <div class="secciones contenedor">
+        <section><h2>Formación académica</h2><p id="formacion"></p></section>
+        <section><h2>Habilidades técnicas</h2><div id="habilidades"></div></section>
+        <section>
+          <h2>Cursos aprobados</h2>
+          <div>
+            <label class="busqueda" hidden>Buscar curso<input id="buscar-curso" type="search" placeholder="Nombre del curso" aria-controls="cursos"></label>
+            <div id="cursos"></div>
+            <p id="sin-resultados" role="status" hidden>No hay cursos que coincidan con tu búsqueda.</p>
+          </div>
+        </section>
+        <section><h2>Experiencia laboral</h2><div id="experiencias"></div></section>
+        <section><h2>Proyectos desarrollados</h2><div id="proyectos"></div></section>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="contenedor barra">
+      <span>Universidad de Playa Ancha</span>
+      <span>Programación Web · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>

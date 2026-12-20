@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi panel · jazzFOLIO</title>
+  <link rel="icon" href="/img/terminal.svg">
+  <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <script defer src="/js/buscar.js"></script>
+  <script defer src="/js/panel.js"></script>
+</head>
+<body class="panel">
+  <header class="site-header">
+    <div class="contenedor barra">
+      <a class="marca" href="/"><img src="/img/terminal.svg" width="36" height="32" alt=""><span><b>jazz</b>FOLIO</span></a>
+      <nav aria-label="Principal">
+        <a class="volver" href="/#equipo"><svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#volver"></use></svg>Volver al equipo</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p id="aviso" role="status"></p>
+    <div class="acceso contenedor">
+      <form id="login" hidden>
+        <h1>Iniciar sesión<span>.</span></h1>
+        <p>Ingresa para editar tu currículum.</p>
+        <label>Correo electrónico<input type="email" name="email" required autocomplete="username" placeholder="nombre@ejemplo.cl"></label>
+        <label for="password">Contraseña</label>
+        <div class="clave">
+          <input id="password" type="password" name="password" required autocomplete="current-password">
+          <button type="button" id="mostrar" aria-label="Mostrar contraseña"><svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#ojo"></use></svg></button>
+        </div>
+        <button class="boton" type="submit">Ingresar <svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#flecha"></use></svg></button>
+      </form>
+    </div>
+    <section id="panel" hidden>
+      <div class="franja">
+        <div class="contenedor">
+          <div class="fila">
+            <div class="titular">
+              <p>Mi panel</p>
+              <h1 id="titular"></h1>
+            </div>
+            <a id="vista" class="boton">Ver mi CV <svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#flecha"></use></svg></a>
+            <button id="salir">Cerrar sesión</button>
+          </div>
+          <nav id="menu" aria-label="Secciones del panel"></nav>
+        </div>
+      </div>
+      <div class="columnas contenedor">
+        <form id="editor">
+          <h2 id="accion"></h2>
+          <p class="ayuda">Los campos con * son obligatorios.</p>
+          <div id="campos"></div>
+          <div class="fila">
+            <button class="boton">Guardar</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+        <section id="lista">
+          <h2>Registros guardados</h2>
+          <label class="busqueda" hidden>Buscar en la lista<input id="filtro" type="search" placeholder="Escribe para buscar" aria-controls="registros"></label>
+          <div id="registros"></div>
+          <p id="sin-resultados" role="status" hidden>No hay coincidencias.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="contenedor barra">
+      <span>Universidad de Playa Ancha</span>
+      <span>Programación Web · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>

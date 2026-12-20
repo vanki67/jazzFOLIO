@@ -1,0 +1,89 @@
+/* Acceso */
+.panel:has(#login:not([hidden])) { background: var(--amarillo) }
+.panel:has(#login:not([hidden])) main { display: grid; align-items: center }
+.panel:has(#login:not([hidden])) footer .barra { border-color: #38251555; color: var(--cafe) }
+.acceso:has(#login[hidden]) { display: none }
+.acceso { padding-block: 54px }
+#login { max-width: 425px; margin-inline: auto }
+#login p { margin-top: 10px; color: var(--cafe) }
+#login input { background: var(--blanco); border-color: var(--cafe) }
+#login input:focus { box-shadow: 0 0 0 3px #673d2544 }
+#login .boton { width: 100%; margin-top: 26px; min-height: 50px; font-size: 16px }
+.clave { position: relative }
+#password { padding-right: 50px }
+#mostrar {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 44px;
+  padding: 0;
+  border: 0;
+}
+#mostrar:hover { background: var(--amarillo); color: var(--tinta) }
+
+/* Navegación del panel */
+.fila, #menu { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.titular { flex: 1 1 320px; min-width: 0 }
+.titular p { color: var(--cafe); font-weight: 630; margin-bottom: 6px }
+.titular h1 { font-size: clamp(30px, 3.5vw, 48px) }
+#panel .franja { padding-top: 36px }
+#menu { margin-top: 30px; gap: 6px 30px }
+#menu button {
+  border-radius: 0;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--cafe);
+}
+#menu button:hover, #menu button[aria-pressed=true] { color: var(--tinta); background: transparent; border-color: currentColor }
+#menu button[aria-pressed=true] { font-weight: 780 }
+.columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 7%; padding-block: 44px 64px }
+.columnas h2 { font-size: clamp(26px, 2vw, 32px) }
+#editor.amplio { grid-column: 1/-1 }
+#editor.amplio #campos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px }
+.ayuda { font-size: 14px; margin-top: 8px }
+label { font-size: 15px; font-weight: 620; display: block; margin-top: 20px }
+textarea { min-height: 135px; resize: vertical }
+#editor.amplio textarea { field-sizing: content; min-height: 176px; max-height: 45vh }
+#editor .fila { margin-top: 24px }
+#editor .boton { min-width: 130px }
+button:disabled { opacity: .6; cursor: wait }
+#registros { margin-top: 18px; color: var(--suave) }
+#registros article { border-top: 1px solid var(--linea); padding: 20px 0 }
+#registros .fila { margin-top: 12px }
+#registros h3 { color: var(--tinta); font-size: 18px; line-height: 1.35 }
+#registros p { margin-top: 5px; font-size: 15px }
+#registros button { padding: 8px 17px; font-size: 14px }
+.borrar { color: #993529; border-color: transparent }
+.borrar:hover { background: #993529; color: white }
+#aviso {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 90%;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--tinta);
+  color: white;
+  font-weight: 580;
+  z-index: 2;
+  pointer-events: none;
+}
+#aviso:empty { display: none }
+#aviso.error { background: #8d321e }
+@media (min-width: 741px) and (min-height: 780px) {
+  #editor:not(.amplio) { position: sticky; top: 24px }
+}
+@media (max-width: 740px) {
+  .acceso { padding-block: 36px }
+  .columnas, #editor.amplio #campos { grid-template-columns: minmax(0,1fr) }
+  .columnas { padding-block: 28px; gap: 36px }
+  #panel .franja { padding-top: 24px }
+  .titular { flex-basis: 100%; margin-bottom: 6px }
+  #vista, #salir { padding: 10px 14px; font-size: 14px }
+  #menu { gap: 0 20px; margin-top: 15px }
+  #menu button { font-size: 14px; padding-block: 10px }
+  #lista { border-top: 1px solid var(--tinta); padding-top: 26px }
+}

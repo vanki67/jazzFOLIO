@@ -1,0 +1,14 @@
+.git
+proyecto-dos.zip
+docs
+.env
+.env.*
+!.env.example
+vendor
+storage/logs/*
+database/*.sqlite
+
+*.zip
+**/*.jpg
+**/*.jpeg
+**/*.key

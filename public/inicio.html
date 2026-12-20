@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jazzFOLIO</title>
+  <link rel="icon" href="/img/terminal.svg">
+  <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script defer src="/js/presentacion.js"></script>
+  <script defer src="/js/inicio.js"></script>
+</head>
+<body class="inicio">
+  <header class="site-header">
+    <div class="contenedor barra">
+      <a class="marca" href="/" aria-label="Inicio"><img src="/img/terminal.svg" width="36" height="32" alt=""></a>
+      <nav aria-label="Principal">
+        <a class="actual" href="#equipo">Integrantes</a>
+        <a class="boton" href="/panel.html"><span>Ingresar<span class="extra"> al panel</span></span><svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#flecha"></use></svg></a>
+      </nav>
+    </div>
+    <h1 class="titulo-marca"><span>jazz</span>FOLIO</h1>
+  </header>
+  <main>
+    <section id="equipo" class="contenedor" aria-labelledby="equipo-titulo">
+      <h2 id="equipo-titulo">Integrantes <span id="cantidad"></span></h2>
+      <p id="estado" role="status">Cargando perfiles…</p>
+      <div id="perfiles"></div>
+      <template id="plantilla">
+        <article class="tarjeta">
+          <div class="avatar"></div>
+          <div class="resumen"><h3></h3><p></p></div>
+          <a><span>Ver CV</span><svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#flecha"></use></svg></a>
+        </article>
+      </template>
+    </section>
+  </main>
+  <footer>
+    <div class="contenedor barra">
+      <span>Universidad de Playa Ancha</span>
+      <span>Programación Web · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>

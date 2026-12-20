@@ -1,0 +1,12 @@
+*
+!.gitignore
+
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+*.key
+*.pem
+*.sqlite*
+*.log

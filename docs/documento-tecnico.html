@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>jazzFOLIO · Documento técnico</title>
+<style>
+@page { size:A4; margin:0 }
+* {box-sizing:border-box}
+body {background:#e7edeb;margin:0;color:#153438;font:11pt/1.45 Arial,sans-serif}
+article {background:white;width:210mm;min-height:296mm;margin:auto;padding:17mm 18mm;break-after:page;position:relative}
+article:last-child {break-after:auto}
+header,footer {display:flex;justify-content:space-between;color:#006c61;letter-spacing:1pt;font:bold 9pt Arial}
+header {border-top:4px solid;padding-top:12px}
+footer {position:absolute;bottom:15mm;left:18mm;right:18mm;border-top:1px solid #abc4be;padding-top:10px}
+h1 {font-size:26pt;margin:22px 0 8px;line-height:1.1}
+h2 {font-size:15pt;margin:21px 0 6px;color:#006c61}
+p {margin:6px 0 10px}
+aside {background:#eaf5f0;border-left:4px solid #08756c;padding:12px 16px;margin:15px 0}
+table {border-collapse:collapse;width:100%;font-size:10.5pt}
+td,th {text-align:left;border-bottom:1px solid #cadbd6;padding:7px 5px;vertical-align:top}
+th {background:#eaf5f0}
+td:first-child {white-space:nowrap;font-weight:bold;padding-right:15px}
+code {font:10pt Consolas,monospace}
+@media print {* {print-color-adjust:exact}}
+</style>
+<article>
+<header><span>jazzFOLIO</span><span>PROGRAMACIÓN WEB &nbsp; / &nbsp; 2026</span></header>
+<h1>Arquitectura y datos</h1>
+<p>La plataforma reúne los currículums de dos integrantes. Cualquier visitante puede consultar ambos perfiles. Cada integrante inicia sesión para administrar su propio CV.</p>
+<h2>Cómo se muestra un currículum</h2>
+<p>Apache sirve las vistas HTML, CSS y JavaScript puro desde <code>public/</code>. Al abrir un CV, <code>perfil.js</code> obtiene el identificador de la URL y usa Fetch para solicitar los datos. Laravel 12 resuelve la ruta en <code>routes/api.php</code> y llama a <code>PerfilController</code>.</p>
+<aside><b>Ejemplo de consulta</b><br>
+<code>perfil.html?id=1 → GET /api/perfiles/1 → PerfilController::show</code><br>
+El modelo Perfil carga sus relaciones con Eloquent. El controlador devuelve JSON y JavaScript lo convierte en las secciones visibles del CV.</aside>
+<h2>Modelo relacional</h2>
+<p>SQLite guarda los datos en un archivo. Para una demostración local con dos cuentas, permite consultar tablas relacionadas sin administrar otro servidor. Las migraciones de Laravel definen las claves y el seeder crea las cuentas y sus perfiles iniciales.</p>
+<table>
+<tr><th>Relación</th><th>Implementación</th></tr>
+<tr><td>Usuario → perfil</td><td>Uno a uno. La columna única <code>perfiles.user_id</code> vincula el CV con la cuenta que puede editarlo.</td></tr>
+<tr><td>Perfil → registros</td><td>Uno a muchos. Cada fila de cursos, habilidades, experiencias o proyectos pertenece a un perfil mediante <code>perfil_id</code>.</td></tr>
+<tr><td>Usuario → sesiones</td><td>Uno a muchos. Cada fila de <code>sesiones_jwt</code> guarda el identificador de sesión, el usuario y el vencimiento.</td></tr>
+</table>
+<h2>Qué ocurre al guardar un curso</h2>
+<p>El formulario envía el nombre del curso a <code>POST /api/cursos</code>. Tras autenticar la petición, <code>PanelController</code> valida los campos y crea la fila mediante la relación del perfil conectado. El servidor asigna <code>perfil_id</code> y responde con el registro creado y el estado 201. El panel vuelve a consultar la lista.</p>
+<footer><span>DOCUMENTO TÉCNICO</span><span>01 / 02</span></footer>
+</article>
+<article>
+<header><span>jazzFOLIO</span><span>PROGRAMACIÓN WEB &nbsp; / &nbsp; 2026</span></header>
+<h1>API, acceso y ejecución</h1>
+<h2>Rutas de la API REST</h2>
+<p>Todas las rutas llevan el prefijo <code>/api</code>. La variable <code>{seccion}</code> admite <code>cursos</code>, <code>habilidades</code>, <code>experiencias</code> o <code>proyectos</code>.</p>
+<table>
+<tr><th>Método y ruta</th><th>Resultado</th></tr>
+<tr><td>GET /perfiles · GET /perfiles/{id}</td><td>Lista pública y detalle de un CV.</td></tr>
+<tr><td>POST /login</td><td>Valida las credenciales y emite un JWT.</td></tr>
+<tr><td>GET /me · POST /logout</td><td>Consulta la cuenta o cierra la sesión.</td></tr>
+<tr><td>PUT /perfiles/{id}</td><td>Actualiza los datos del perfil propio.</td></tr>
+<tr><td>GET y POST /{seccion}</td><td>Lista o crea registros propios.</td></tr>
+<tr><td>PUT y DELETE /{seccion}/{id}</td><td>Modifica o elimina un registro propio.</td></tr>
+</table>
+<h2>Autenticación y permisos</h2>
+<p>El modelo User guarda un hash de la contraseña. Al iniciar sesión, Laravel compara la contraseña con ese hash. Si coincide, el servicio Tokens emite un JWT firmado con HS256, válido durante una hora. El panel guarda el token en <code>localStorage</code> y lo envía en la cabecera <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+<p>El middleware <code>VerificarJwt</code> comprueba la firma, el emisor, el vencimiento y la sesión activa mediante Tokens. Al salir, el servidor elimina la sesión por su identificador <code>jti</code> y el navegador borra el token. Reutilizarlo devuelve 401.</p>
+<p>El controlador devuelve 403 al intentar editar un perfil ajeno. Para editar o borrar un registro, lo busca dentro del perfil autenticado. Si pertenece a otra cuenta, la consulta devuelve 404. Los datos inválidos generan una respuesta 422.</p>
+<h2>Ejecución con Docker Compose</h2>
+<aside><code>docker compose up --build -d</code> &nbsp; · &nbsp; <code>docker compose ps</code><br>
+Cuando el servicio web indique <b>healthy</b>, abrir <b>http://localhost:8080</b>.</aside>
+<p>La imagen incluye Apache y PHP 8.3. Composer instala las dependencias. El arranque aplica migraciones y carga los datos iniciales una sola vez. El volumen <code>portfolio_data</code> conserva SQLite y la clave de la aplicación. Para comprobarlo, guardar un curso, ejecutar <code>docker compose restart web</code> y volver a consultar el CV.</p>
+<footer><span>DOCUMENTO TÉCNICO</span><span>02 / 02</span></footer>
+</article>
+</html>
