@@ -1,6 +1,6 @@
 # jazzFOLIO · Equipo de dos
 
-Aplicación académica para consultar dos currículums ficticios. Cada integrante administra su información con una cuenta independiente. La configuración está pensada para una demostración local.
+Portafolio académico de Alexis Andres Castro Martinez y Mauricio Javier Jaure Sepúlveda, estudiantes de Ingeniería Civil Informática de la Universidad de Playa Ancha. Cada integrante administra su currículum con una cuenta independiente. La configuración está pensada para una demostración local.
 
 ## Cómo empezar en Windows
 
@@ -18,7 +18,7 @@ Aplicación académica para consultar dos currículums ficticios. Cada integrant
 6. Ejecuta `docker compose restart`, espera a que vuelva a estar saludable y recarga la página. Comprueba que el cambio sigue ahí. Después elimina el curso de prueba.
 7. Ejecuta `docker compose exec web php tests/panel.php` para verificar la API desde el contenedor. El script crea y elimina registros temporales con las cuentas de ejemplo. Si se interrumpe, revisa si quedaron registros temporales.
 
-El proyecto Compose se llama `jazzfolio-demo`. Si otro servicio ocupa el puerto 8080, detén ese servicio antes de iniciar la demo. El volumen conserva la base de datos entre reinicios.
+El proyecto Compose se llama `jazzfolio`. Si ejecutaste la versión anterior con perfiles ficticios, detén sus contenedores con `docker compose -p jazzfolio-demo stop` antes de iniciar esta versión. Los datos de ambos proyectos se guardan en volúmenes separados.
 
 ## Cómo leer el código siguiendo el botón Guardar
 
@@ -44,7 +44,7 @@ Importa UPLA.postman_collection.json. La colección usa http://localhost:8080 co
 | POST /api/login | Enviar email y password para obtener un JWT |
 | GET /api/me | Consultar la cuenta conectada y su perfil |
 | POST /api/logout | Invalidar el identificador de sesión del JWT |
-| PUT /api/perfiles/{id} | Editar nombre, foto por URL HTTPS, descripción y formación propias |
+| PUT /api/perfiles/{id} | Editar nombre, foto local o por URL HTTPS, descripción y formación propias |
 | GET y POST /api/{seccion} | Listar registros propios o crear uno |
 | PUT y DELETE /api/{seccion}/{id} | Editar o borrar un registro propio |
 
@@ -54,9 +54,9 @@ Las secciones son cursos, habilidades, experiencias y proyectos. Las rutas priva
 
 El panel guarda los cambios en el volumen local de Docker. El ZIP y GitHub contienen el código que crea los datos iniciales. Para que los CV aparezcan en una instalación nueva, edita [DatabaseSeeder.php](database/seeders/DatabaseSeeder.php) antes de preparar la entrega.
 
-1. En `$ejemplos` se definen el nombre, la presentación, la habilidad y el curso de cada perfil. Conserva los correos y claves de demostración para las pruebas.
-2. El seeder incluye habilidades y cursos ficticios para cada perfil. Usa las cuentas de prueba para personalizarlos.
-3. Las iniciales se muestran por defecto. Para añadir una fotografía, utiliza una URL HTTPS autorizada.
+1. En `$integrantes` se definen el nombre, las credenciales, la presentación y la formación. Conserva los correos y claves de demostración para las pruebas.
+2. El seeder carga los cursos y habilidades de Alexis en la primera cuenta y los de Mauricio en la segunda.
+3. El panel acepta las rutas `/img/alexis.jpg` y `/img/mauricio.jpg` o un enlace HTTPS directo.
 4. En una instalación existente, actualiza también los datos desde el panel. El arranque respeta los cambios previos. Evita eliminar el volumen.
 
 ## Material para la presentación

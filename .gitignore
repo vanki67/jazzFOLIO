@@ -12,6 +12,8 @@
 /storage/logs/*
 
 *.jpg
+!/public/img/alexis.jpg
+!/public/img/mauricio.jpg
 *.jpeg
 *.png
 *.webp

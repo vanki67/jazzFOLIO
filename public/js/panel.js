@@ -16,7 +16,7 @@ buscar('mostrar').onclick = () => mostrarClave(buscar('password').type === 'pass
 // Cada fila define el campo, su etiqueta y el tipo de control HTML.
 const formularios = {
   perfiles: ['Mi perfil', [
-    ['nombre','Nombre completo','text',true], ['foto','Foto (enlace HTTPS)','text'],
+    ['nombre','Nombre completo','text',true], ['foto','Foto (ruta local o enlace HTTPS)','text'],
     ['descripcion','Presentación','textarea',true], ['formacion','Formación académica','textarea',true]
   ]],
   cursos: ['Cursos', [
@@ -107,8 +107,8 @@ function abrirEditor(registro = {}) {
     if (tipo === 'url') control.maxLength = 255;
     if (nombre === 'foto') {
       control.maxLength = 255;
-      control.pattern = 'https://.+';
-      control.title = 'Usa un enlace HTTPS';
+      control.pattern = 'https://.+|/img/(alexis|mauricio)[.]jpg';
+      control.title = 'Usa un enlace HTTPS, /img/alexis.jpg o /img/mauricio.jpg';
     }
     label.append(control);
     buscar('campos').append(label);

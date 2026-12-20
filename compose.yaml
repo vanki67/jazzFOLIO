@@ -1,4 +1,4 @@
-name: jazzfolio-demo
+name: jazzfolio
 services:
   web:
     build: .

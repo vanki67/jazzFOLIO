@@ -10,5 +10,7 @@ database/*.sqlite
 
 *.zip
 **/*.jpg
+!public/img/alexis.jpg
+!public/img/mauricio.jpg
 **/*.jpeg
 **/*.key

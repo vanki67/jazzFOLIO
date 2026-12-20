@@ -6,9 +6,9 @@ La pauta distribuye tres áreas entre tres integrantes. Esta propuesta reparte l
 
 - Abran Docker Desktop y una terminal en la carpeta donde está `compose.yaml`. Construyan la imagen con anticipación para descargar las dependencias.
 - Importen la colección de Postman. Tengan a mano las cuentas de prueba del README. Usen datos de demostración y eviten proyectar tokens completos.
-- Comprueben que ambos perfiles cargan, que los enlaces funcionan y que la portada y el panel se pueden usar con la ventana estrecha.
+- Comprueben que ambas fotografías cargan, que los enlaces funcionan y que la portada y el panel se pueden usar con la ventana estrecha.
 
-## Integrante 1 · Modelo de datos e interfaz
+## Alexis · Modelo de datos e interfaz
 
 1. Ejecuta `docker compose up -d` y `docker compose ps`. Cuando aparezca `healthy`, abre [la portada](http://localhost:8080) y visita ambos CV.
 2. Abre `public/js/inicio.js`. Busca `fetch('/api/perfiles'` y explica cómo el navegador recibe una lista JSON y crea una tarjeta por cada elemento. En la pestaña Red del navegador, muestra la respuesta de la consulta.
@@ -16,7 +16,7 @@ La pauta distribuye tres áreas entre tres integrantes. Esta propuesta reparte l
 4. Ingresa con la cuenta 1. Crea un curso llamado **Taller de prueba**, consulta el CV y edita el nombre a **Taller actualizado**. Muestra en `public/js/panel.js` cómo `api()` añade el token a las solicitudes.
 5. Ejecuta `docker compose restart web`. Espera a que se recupere el servicio y recarga el CV. Señala el curso actualizado. Muestra en `compose.yaml` dónde se monta el volumen y explica por qué SQLite conserva los datos. Elimina el curso y cierra sesión.
 
-## Integrante 2 · Backend con Laravel, API REST y autenticación JWT
+## Mauricio · Backend con Laravel, API REST y autenticación JWT
 
 Para explicar la arquitectura MVC, sigue una petición de creación de curso. La vista en `public/panel.html` recoge los datos, `public/js/panel.js` los envía a `POST /api/cursos` y la ruta dirige la petición a `PanelController::store`. El controlador valida los campos y usa la relación `cursos()` del modelo Perfil para guardar el curso con el propietario correcto.
 
