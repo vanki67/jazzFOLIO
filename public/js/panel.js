@@ -107,8 +107,8 @@ function abrirEditor(registro = {}) {
     if (tipo === 'url') control.maxLength = 255;
     if (nombre === 'foto') {
       control.maxLength = 255;
-      control.pattern = 'https://.+|/img/(alexis|mauricio)[.]jpg';
-      control.title = 'Usa un enlace HTTPS, /img/alexis.jpg o /img/mauricio.jpg';
+      control.pattern = 'https://.+|/img/(alexis|mauricio|matias)[.]jpg';
+      control.title = 'Usa un enlace HTTPS, /img/alexis.jpg, /img/mauricio.jpg o /img/matias.jpg';
     }
     label.append(control);
     buscar('campos').append(label);

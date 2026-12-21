@@ -6,6 +6,32 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
+    public const CURSOS_ALEXIS = [
+        'Programación Web',
+        'Análisis y Diseño de Software',
+        'Cálculo Multivariante',
+        'Electromagnetismo',
+        'Medio Ambiente y Sustentabilidad',
+        'Segunda Lengua (Nivel Intermedio 2)',
+        'Orientación a Objetos',
+        'Introducción a la Ingeniería',
+        'Cálculo Integral',
+        'Física General Mecánica',
+        'Segunda Lengua (Nivel Elemental)',
+        'Programación Avanzada',
+        'Programación Estructurada',
+        'Álgebra Lineal',
+        'Cálculo Diferencial',
+        'Taller de Cálculo Diferencial',
+        'Habilidades Comunicativas para la Expresión Oral y Escrita I',
+        'Segunda Lengua (Nivel Básico)',
+        'Programación Inicial',
+        'Tecnologías Web',
+        'Álgebra',
+        'Taller de Álgebra',
+        'Empleo de TIC para la Vida Académica',
+    ];
+
     public function run(): void
     {
         // Las credenciales son exclusivas de la demostración local.
@@ -36,31 +62,7 @@ class DatabaseSeeder extends Seeder
                     'Intermedio' => ['Python', 'SQL y bases de datos'],
                     'Básico' => ['HTML', 'CSS', 'JavaScript'],
                 ];
-                $cursos = [
-                    'Programación Web',
-                    'Análisis y Diseño de Software',
-                    'Cálculo Multivariante',
-                    'Electromagnetismo',
-                    'Medio Ambiente y Sustentabilidad',
-                    'Segunda Lengua (Nivel Intermedio 2)',
-                    'Orientación a Objetos',
-                    'Introducción a la Ingeniería',
-                    'Cálculo Integral',
-                    'Física General Mecánica',
-                    'Segunda Lengua (Nivel Elemental)',
-                    'Programación Avanzada',
-                    'Programación Estructurada',
-                    'Álgebra Lineal',
-                    'Cálculo Diferencial',
-                    'Taller de Cálculo Diferencial',
-                    'Habilidades Comunicativas para la Expresión Oral y Escrita I',
-                    'Segunda Lengua (Nivel Básico)',
-                    'Programación Inicial',
-                    'Tecnologías Web',
-                    'Álgebra',
-                    'Taller de Álgebra',
-                    'Empleo de TIC para la Vida Académica',
-                ];
+                $cursos = self::CURSOS_ALEXIS;
             } else {
                 $habilidades = [
                     'Básico' => ['Python', 'C++', 'Java', 'JavaScript', 'HTML', 'PHP'],
@@ -98,5 +100,7 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
         }
+
+        $this->call(MatiasSeeder::class);
     }
 }

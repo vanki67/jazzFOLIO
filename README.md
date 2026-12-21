@@ -1,6 +1,6 @@
-# jazzFOLIO · Equipo de dos
+# jazzFOLIO · Equipo de tres
 
-Portafolio académico de Alexis Andres Castro Martinez y Mauricio Javier Jaure Sepúlveda, estudiantes de Ingeniería Civil Informática de la Universidad de Playa Ancha. Cada integrante administra su currículum con una cuenta independiente. La configuración está pensada para una demostración local.
+Portafolio académico de Alexis Andres Castro Martinez, Mauricio Javier Jaure Sepúlveda y Matías Mauricio Vallejos Valdivia, estudiantes de Ingeniería Civil Informática de la Universidad de Playa Ancha. Cada integrante administra su currículum con una cuenta independiente. La configuración está pensada para una demostración local.
 
 ## Cómo empezar en Windows
 
@@ -13,6 +13,7 @@ Portafolio académico de Alexis Andres Castro Martinez y Mauricio Javier Jaure S
 |---|---|
 | integrante1@example.test | Demo-Equipo1-2026! |
 | integrante2@example.test | Demo-Equipo2-2026! |
+| integrante3@example.test | Demo-Equipo3-2026! |
 
 5. En Cursos, guarda «Curso de prueba». Comprueba que aparece en Ver mi CV. Vuelve al panel, modifica el nombre y guarda.
 6. Ejecuta `docker compose restart`, espera a que vuelva a estar saludable y recarga la página. Comprueba que el cambio sigue ahí. Después elimina el curso de prueba.
@@ -50,23 +51,23 @@ Importa UPLA.postman_collection.json. La colección usa http://localhost:8080 co
 
 Las secciones son cursos, habilidades, experiencias y proyectos. Las rutas privadas requieren la cabecera `Authorization: Bearer <token>`. El token dura una hora. La interfaz guarda el JWT en localStorage y lo quita al salir. Tras Logout, repite Me con el token anterior en Postman para comprobar el rechazo 401. Un perfil ajeno devuelve 403 al intentar actualizarlo. Los datos inválidos devuelven 422.
 
-## Personalizar los dos currículums
+## Personalizar los tres currículums
 
 El panel guarda los cambios en el volumen local de Docker. El ZIP y GitHub contienen el código que crea los datos iniciales. Para que los CV aparezcan en una instalación nueva, edita [DatabaseSeeder.php](database/seeders/DatabaseSeeder.php) antes de preparar la entrega.
 
 1. En `$integrantes` se definen el nombre, las credenciales, la presentación y la formación. Conserva los correos y claves de demostración para las pruebas.
-2. El seeder carga los cursos y habilidades de Alexis en la primera cuenta y los de Mauricio en la segunda.
-3. El panel acepta las rutas `/img/alexis.jpg` y `/img/mauricio.jpg` o un enlace HTTPS directo.
+2. El seeder carga los cursos y habilidades de Alexis y Mauricio. [MatiasSeeder.php](database/seeders/MatiasSeeder.php) crea la tercera cuenta con habilidades básicas y los cursos iniciales de Alexis, salvo Estructura de Datos. Cada perfil guarda sus propios cursos. Al reconstruir una instalación anterior, el arranque completa los cursos de Matías una sola vez.
+3. El panel acepta las rutas `/img/alexis.jpg`, `/img/mauricio.jpg` y `/img/matias.jpg` o un enlace HTTPS directo.
 4. En una instalación existente, actualiza también los datos desde el panel. El arranque respeta los cambios previos. Evita eliminar el volumen.
 
 ## Material para la presentación
 
 - [Documento técnico imprimible](docs/documento-tecnico.html).
-- [Guion para dos integrantes](docs/demostracion.md) con pruebas y preguntas de ensayo.
+- [Guion para tres integrantes](docs/demostracion.md) con pruebas y preguntas de ensayo.
 - [Colección de Postman](UPLA.postman_collection.json) con cuentas de demostración.
 
 ## Verificación y uso de IA
 
-En Docker se probaron la consulta de ambos perfiles, el acceso independiente, las cuatro secciones del panel mediante la API, el rechazo de modificaciones ajenas y la invalidación del token al salir. Un curso temporal y la sesión se conservaron al reiniciar el contenedor. Después se eliminó el curso. El archivo `composer.lock` fija las versiones de dependencias probadas.
+En Docker se probaron la consulta de los tres perfiles, el acceso independiente, las cuatro secciones del panel mediante la API, el rechazo de modificaciones ajenas y la invalidación del token al salir. Un curso temporal y la sesión se conservaron al reiniciar el contenedor. Después se eliminó el curso. El archivo `composer.lock` fija las versiones de dependencias probadas.
 
 El equipo utilizó ChatGPT y Codex como apoyo para planificar el proyecto, generar y revisar código, diseñar la interfaz, documentar la arquitectura y ejecutar pruebas en Chrome y Docker. La tipografía DM Sans se sirve desde el proyecto. La licencia de la fuente está en `public/fonts/LICENSE`.

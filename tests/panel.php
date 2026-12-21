@@ -23,9 +23,12 @@ pedir('GET', 'me', 401);
 pedir('GET', 'me', 401, 'invalido');
 $a = ingresar(1);
 $b = ingresar(2);
+$c = ingresar(3);
 $propio = pedir('GET', 'me', 200, $a)['perfil'];
 $otro = pedir('GET', 'me', 200, $b)['perfil'];
-verificar($propio['id'] !== $otro['id'], 'Perfiles diferentes');
+$tercero = pedir('GET', 'me', 200, $c)['perfil'];
+verificar(count(array_unique([$propio['id'], $otro['id'], $tercero['id']])) === 3, 'Tres perfiles diferentes');
+pedir('PUT', 'perfiles/'.$propio['id'], 403, $c, []);
 pedir('PUT', 'perfiles/'.$propio['id'], 403, $b, []);
 pedir('POST', 'cursos', 422, $a, ['nombre' => '']);
 $ejemplos = [
@@ -48,7 +51,7 @@ foreach ($ejemplos as $tipo => $datos) {
     pedir('DELETE', $ruta, 204, $a);
     verificar(!in_array($id, array_column(pedir('GET', $tipo, 200, $a), 'id')), 'Registro eliminado');
 }
-foreach ([$a, $b] as $token) {
+foreach ([$a, $b, $c] as $token) {
     pedir('POST', 'logout', 200, $token);
     pedir('GET', 'me', 401, $token);
 }

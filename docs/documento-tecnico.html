@@ -25,14 +25,14 @@ code {font:10pt Consolas,monospace}
 <article>
 <header><span>jazzFOLIO</span><span>PROGRAMACIÓN WEB &nbsp; / &nbsp; 2026</span></header>
 <h1>Arquitectura y datos</h1>
-<p>La plataforma reúne los currículums de dos integrantes. Cualquier visitante puede consultar ambos perfiles. Cada integrante inicia sesión para administrar su propio CV.</p>
+<p>La plataforma reúne los currículums de tres integrantes. Cualquier visitante puede consultar los tres perfiles. Cada integrante inicia sesión para administrar su propio CV.</p>
 <h2>Cómo se muestra un currículum</h2>
 <p>Apache sirve las vistas HTML, CSS y JavaScript puro desde <code>public/</code>. Al abrir un CV, <code>perfil.js</code> obtiene el identificador de la URL y usa Fetch para solicitar los datos. Laravel 12 resuelve la ruta en <code>routes/api.php</code> y llama a <code>PerfilController</code>.</p>
 <aside><b>Ejemplo de consulta</b><br>
 <code>perfil.html?id=1 → GET /api/perfiles/1 → PerfilController::show</code><br>
 El modelo Perfil carga sus relaciones con Eloquent. El controlador devuelve JSON y JavaScript lo convierte en las secciones visibles del CV.</aside>
 <h2>Modelo relacional</h2>
-<p>SQLite guarda los datos en un archivo. Para una demostración local con dos cuentas, permite consultar tablas relacionadas sin administrar otro servidor. Las migraciones de Laravel definen las claves y el seeder crea las cuentas y sus perfiles iniciales.</p>
+<p>SQLite guarda los datos en un archivo. Para una demostración local con tres cuentas, permite consultar tablas relacionadas sin administrar otro servidor. Las migraciones de Laravel definen las claves y el seeder crea las cuentas y sus perfiles iniciales.</p>
 <table>
 <tr><th>Relación</th><th>Implementación</th></tr>
 <tr><td>Usuario → perfil</td><td>Uno a uno. La columna única <code>perfiles.user_id</code> vincula el CV con la cuenta que puede editarlo.</td></tr>

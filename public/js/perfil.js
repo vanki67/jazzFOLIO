@@ -1,4 +1,4 @@
-// El ID viaja en la URL y permite reutilizar esta página para ambos CV.
+// El ID de la URL permite reutilizar esta página para todos los CV.
 const estado = document.querySelector('#estado');
 const id = new URLSearchParams(window.location.search).get('id');
 

@@ -17,6 +17,10 @@ chown -R www-data:www-data storage bootstrap/cache
 su -s /bin/sh www-data -c 'php artisan migrate --force'
 if [ ! -f /data/.seeded ]; then
     su -s /bin/sh www-data -c 'php artisan db:seed --force'
-    touch /data/.seeded
+    touch /data/.seeded /data/.seeded-matias-v2
+elif [ ! -f /data/.seeded-matias-v2 ]; then
+    # Completar una sola vez el perfil de Matías con sus cursos aprobados.
+    su -s /bin/sh www-data -c 'php artisan db:seed --class=MatiasSeeder --force'
+    touch /data/.seeded-matias-v2
 fi
 exec "$@"

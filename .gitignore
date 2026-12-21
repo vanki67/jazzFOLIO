@@ -14,6 +14,7 @@
 *.jpg
 !/public/img/alexis.jpg
 !/public/img/mauricio.jpg
+!/public/img/matias.jpg
 *.jpeg
 *.png
 *.webp

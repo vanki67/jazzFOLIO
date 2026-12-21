@@ -31,7 +31,7 @@ class PanelController
         abort_unless((int) $perfil->id === $id, 403, 'Solo puedes editar tu perfil.');
         $foto = $request->input('foto');
         $reglaFoto = is_string($foto) && str_starts_with($foto, '/')
-            ? 'in:/img/alexis.jpg,/img/mauricio.jpg'
+            ? 'in:/img/alexis.jpg,/img/mauricio.jpg,/img/matias.jpg'
             : 'url:https';
         $perfil->update($request->validate([
             'nombre' => 'required|string|max:150', 'foto' => ['nullable', 'string', 'max:255', $reglaFoto],

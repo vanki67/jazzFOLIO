@@ -15,7 +15,7 @@ function consultar(string $ruta): array {
 }
 
 $perfiles = consultar('/api/perfiles');
-verificar(count($perfiles) === 2, 'La API devuelve dos perfiles');
+verificar(count($perfiles) === 3, 'La API devuelve tres perfiles');
 foreach ($perfiles as $resumen) {
     $perfil = consultar('/api/perfiles/'.$resumen['id']);
     verificar($perfil['id'] === $resumen['id'], 'Se obtiene el perfil '.$resumen['id']);
